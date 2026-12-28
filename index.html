@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>INCY VPN 2027 — оплата по СБП, «Нет серверов», ошибки TLS / 404 / 502 и перенос</title>
+  <meta name="description" content="Технический справочник по INCY VPN в 2027 году: как оплатить подписку из РФ по СБП без Telegram, почему «Нет серверов», решение ошибок TLS, 404, 502, перенос на новый телефон и лимит устройств." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="INCY VPN — справочник 2027: оплата по СБП, «Нет серверов» и ошибки TLS/404/502" />
+  <meta property="og:description" content="Как оплатить ключ INCY по СБП без Telegram, починить ошибки TLS/404/502 и перенести подписку на новый телефон или ТВ." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Почему в приложении INCY написано «Нет серверов»?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "INCY — это пустая клиентская оболочка без собственных серверов и встроенной кассы. Чтобы появились страны, нужно добавить ссылку-подписку формата VLESS/Xray через кнопку «+»."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как оплатить подписку INCY из России в 2027 году без Telegram?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Рабочий ключ-подписку для INCY можно оформить напрямую на сайте incyvpn.ink/access с оплатой по СБП или российской картой. Ключ выдаётся сразу на экране и дублируется на почту."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как исправить ошибки TLS, HTTP 404 и 502 в INCY?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "При TLS-ошибке включите автоматическую синхронизацию времени, отключите второй VPN и смените сеть (Wi-Fi на 4G). При 404 скопируйте ссылку-подписку целиком заново без обрезания. При 502 подождите 1–2 минуты и повторите обновление."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как перенести ключ INCY на новый телефон и сбросить лимит устройств?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Найдите письмо с ключом на своей почте и вставьте ссылку в INCY на новом телефоне. Если достигнут лимит (5 устройств), зайдите в личный кабинет по почте (например, client.vigils.ru), удалите старое устройство и обновите подписку."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131722;
+      --border: #232a3b;
+      --text: #e6eaf2;
+      --muted: #98a2b3;
+      --accent: #60a5fa;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 18px 64px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 26px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(96, 165, 250, .12);
+      border: 1px solid rgba(96, 165, 250, .3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(24px, 4vw, 34px); line-height: 1.22; margin: 0 0 12px; }
+    h2 { font-size: 22px; margin: 34px 0 12px; border-left: 3px solid var(--accent); padding-left: 12px; }
+    h3 { font-size: 17px; margin: 20px 0 8px; color: #f8fafc; }
+    p { margin: 0 0 14px; }
+    .lead { color: #cbd5e1; font-size: 16px; }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(96,165,250,.14), rgba(34,197,94,.08));
+      border: 1px solid rgba(96,165,250,.38);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 22px 0;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .btn-primary { background: var(--accent); color: #06131d; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #171c29; color: #f8fafc; }
+    code {
+      background: #1a2130;
+      color: #93c5fd;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.92em;
+    }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); }
+    .note {
+      border-left: 3px solid var(--warn);
+      background: rgba(245, 158, 11, .08);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #fde68a;
+      margin: 16px 0;
+    }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .link-tile {
+      display: block;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      color: var(--text);
+    }
+    .link-tile strong { display: block; color: var(--accent); margin-bottom: 4px; }
+    .link-tile span { font-size: 13px; color: var(--muted); }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="badge">Технический справочник · INCY VPN · 2027</span>
+      <h1>INCY VPN: как оплатить подписку по СБП, убрать «Нет серверов» и исправить ошибки TLS / 404 / 502</h1>
+      <p class="lead">Практическое руководство по приложению INCY (Xray / VLESS) для iPhone, Android, ПК и ТВ. Разбираем оплату без Telegram, ошибки обновления подписки, перенос на новый телефон и управление лимитом устройств.</p>
+    </header>
+
+    <section class="cta-box">
+      <strong>Нужен рабочий ключ-подписка для INCY по СБП без Telegram?</strong>
+      <p style="margin-top:6px;margin-bottom:0;color:#cbd5e1;">Оплата по СБП или российской картой, ключ сразу на экране и на почте. 1 подписка на <strong>5 устройств</strong> (расширение до 10 в кабинете), 2 ТБ/мес, от 299 ₽/мес (от 208 ₽/мес за год).</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://incyvpn.ink/access?utm_source=github&utm_medium=parasite&utm_campaign=gh_incy_2027" rel="noopener">Получить ключ INCY на incyvpn.ink</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>1. Почему в INCY «Нет серверов» и как исправить ошибки TLS / 404 / 502</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Симптом / ошибка</th>
+            <th>Причина</th>
+            <th>Что сделать</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>«Нет серверов»</strong></td>
+            <td>В самом INCY нет встроенных серверов — ключ ещё не добавлен либо вставлен URL чека вместо подписки.</td>
+            <td>Скопируйте ссылку-подписку целиком и добавьте через <code>+ → Вставить из буфера обмена</code> (или кнопку импорта <code>incy://</code>).</td>
+          </tr>
+          <tr>
+            <td><code>TLS</code> / <code>CertPathValidatorException</code></td>
+            <td>Сбиты системные часы, конфликт второго VPN или перехват SSL провайдером интернета.</td>
+            <td>Включите авто-время в ОС → выключите второй VPN → смените Wi-Fi на 4G/5G и обновите подписку.</td>
+          </tr>
+          <tr>
+            <td><code>HTTP error: 404</code></td>
+            <td>Ссылка обрезана при копировании либо ключ перевыпущен/удалён.</td>
+            <td>Скопируйте полную ссылку из письма или кабинета кнопкой «Копировать» и добавьте заново.</td>
+          </tr>
+          <tr>
+            <td><code>HTTP error: 502</code></td>
+            <td>Кратковременная перезагрузка узла подписок или сбой на маршруте оператора.</td>
+            <td>Подождите 1–2 минуты, нажмите обновление ещё раз; при повторе проверьте через другую сеть.</td>
+          </tr>
+          <tr>
+            <td><code>HTTP error: 403</code></td>
+            <td>Истёк срок подписки, устарела версия INCY или запрос идёт через чужой VPN.</td>
+            <td>Отключите чужой VPN, обновите INCY, проверьте срок и при необходимости продлите подписку на ту же почту.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <strong>Важно:</strong> не выкладывайте ссылку-подписку и QR-код в комментарии или публичные чаты — по ним можно подключиться без пароля.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Перенос на новый телефон, ТВ и лимит устройств</h2>
+      <div class="card">
+        <h3>Перенос ключа на новый смартфон или ПК</h3>
+        <ol>
+          <li>Откройте на новом устройстве почту заказа и найдите письмо по слову <strong>«ключ»</strong> (проверьте «Спам»).</li>
+          <li>Скопируйте ссылку-подписку целиком и вставьте в INCY через <code>+ → Вставить из буфера обмена</code> (на iPhone разрешите вставку).</li>
+          <li>Для <strong>телевизора</strong> используйте встроенный <strong>TV Relay</strong> — введите 8-значный код с экрана ТВ в приложении на телефоне.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Лимит устройств (5 слотов → до 10)</h3>
+        <p style="margin-bottom:0;">Если после переустановки или смены телефона появилась ошибка лимита устройств, войдите в личный кабинет по почте (для ключей <code>incyvpn.ink</code> — <code>client.vigils.ru</code>), удалите старое устройство в разделе «Подключить» и обновите список в INCY. В том же кабинете при необходимости можно докупить слоты до 10 устройств.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Официальные источники INCY (INCY-DEV)</h2>
+      <ul>
+        <li>Официальный сайт: <a href="https://incy.cc/" rel="noopener nofollow">incy.cc</a></li>
+        <li>GitHub Releases (Android / Windows / macOS / Linux): <a href="https://github.com/INCY-DEV/incy-platforms/releases/latest" rel="noopener nofollow">INCY-DEV/incy-platforms</a></li>
+        <li>App Store (не РФ, например US/KZ): <a href="https://apps.apple.com/us/app/incy/id6756943388" rel="noopener nofollow">App Store (id6756943388)</a></li>
+        <li>Google Play: <a href="https://play.google.com/store/apps/details?id=llc.itdev.incy" rel="noopener nofollow">llc.itdev.incy</a></li>
+        <li>Документация TV Relay: <a href="https://docs.incy.cc/tv-relay/" rel="noopener nofollow">docs.incy.cc/tv-relay</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Весь кластер материалов по INCY VPN</h2>
+      <div class="links-grid">
+        <a class="link-tile" href="https://github.com/firsss/incy-vpn-guide-2027" rel="noopener">
+          <strong>GitHub-репозиторий →</strong>
+          <span>Исходный README со шпаргалкой по «Нет серверов» и ошибкам TLS/404/502.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Независимый технический справочник: страница не связана с разработчиком INCY-DEV / LLC ITDEV. Актуализировано к сезону 2027.
+    </footer>
+  </main>
+</body>
+</html>
