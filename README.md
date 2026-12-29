@@ -24,7 +24,8 @@
 
 Оформить или продлить рабочий ключ для INCY из России **по СБП или картой РФ без Telegram и без зарубежной карты**:
 
-- **Официальная витрина ключа INCY:** [incyvpn.ink/access](https://incyvpn.ink/access?utm_source=github&utm_medium=parasite&utm_campaign=gh_incy_2027)
+- **Основная витрина INCY (РФ, СБП / карта):** [incyguide.ru/access](https://incyguide.ru/access?utm_source=github&utm_medium=parasite&utm_campaign=gh_incy_2027)
+- **Зеркало ключа INCY:** [incyvpn.ink/access](https://incyvpn.ink/access?utm_source=github&utm_medium=parasite&utm_campaign=gh_incy_2027)
 
 ### Параметры подписки
 
@@ -109,7 +110,7 @@
 1. **Веб-версия справочника (GitHub Pages):** [Открыть онлайн-справочник INCY](https://firsss.github.io/incy-vpn-guide-2027/)
 2. **Подробная статья с таблицей ошибок и переносом на новый телефон:**
    - [Читать на Teletype](https://teletype.in/@vigilone/2FtvKKc7-Nd)
-3. **Оформить или продлить ключ INCY по СБП:** [incyvpn.ink/access](https://incyvpn.ink/access?utm_source=github&utm_medium=parasite&utm_campaign=gh_incy_2027)
+3. **Оформить или продлить ключ INCY по СБП:** [incyguide.ru/access](https://incyguide.ru/access?utm_source=github&utm_medium=parasite&utm_campaign=gh_incy_2027) (зеркало: [incyvpn.ink/access](https://incyvpn.ink/access?utm_source=github&utm_medium=parasite&utm_campaign=gh_incy_2027))
 
 ---
 
